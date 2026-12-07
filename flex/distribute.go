@@ -1,6 +1,6 @@
 package flex
 
-import "agentdesk/pkg/layout"
+import "github.com/parthlaw/tuiyoga"
 
 // dim selects one dimension of sizes and limits: width or height.
 type dim bool
@@ -10,7 +10,7 @@ const (
 	dimHeight dim = true
 )
 
-func (d dim) of(s layout.Size) int {
+func (d dim) of(s tuiyoga.Size) int {
 	if d == dimWidth {
 		return s.Width
 	}

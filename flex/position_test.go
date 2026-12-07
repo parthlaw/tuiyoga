@@ -3,7 +3,7 @@ package flex
 import (
 	"testing"
 
-	"agentdesk/pkg/layout"
+	"github.com/parthlaw/tuiyoga"
 )
 
 func TestJustify(t *testing.T) {
@@ -21,12 +21,12 @@ func TestJustify(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			a := &fakeNode{measured: layout.Size{Width: 4, Height: 1}}
-			b := &fakeNode{measured: layout.Size{Width: 4, Height: 1}}
+			a := &fakeNode{measured: tuiyoga.Size{Width: 4, Height: 1}}
+			b := &fakeNode{measured: tuiyoga.Size{Width: 4, Height: 1}}
 			f := NewFlex(Horizontal, 0, NewElement(a), NewElement(b))
 			f.Justify = tc.justify
 
-			f.Layout(0, 0, layout.Tight(layout.Size{Width: 20, Height: 1}))
+			f.Layout(0, 0, tuiyoga.Tight(tuiyoga.Size{Width: 20, Height: 1}))
 
 			if a.rect.X != tc.wantX[0] || b.rect.X != tc.wantX[1] {
 				t.Fatalf("x positions = %d/%d, want %d/%d",
@@ -53,11 +53,11 @@ func TestAlign(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			a := &fakeNode{measured: layout.Size{Width: 4, Height: 2}}
+			a := &fakeNode{measured: tuiyoga.Size{Width: 4, Height: 2}}
 			f := NewFlex(Horizontal, 0, NewElement(a).WithAlignSelf(tc.self))
 			f.Align = tc.container
 
-			f.Layout(0, 0, layout.Tight(layout.Size{Width: 20, Height: 6}))
+			f.Layout(0, 0, tuiyoga.Tight(tuiyoga.Size{Width: 20, Height: 6}))
 
 			if a.rect.Y != tc.wantY || a.gotC.MaxSize.Height != tc.wantHeight {
 				t.Fatalf("y=%d h=%d, want y=%d h=%d",

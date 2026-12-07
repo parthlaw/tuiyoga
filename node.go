@@ -1,4 +1,4 @@
-package layout
+package tuiyoga
 
 // Node is a layout participant.
 //

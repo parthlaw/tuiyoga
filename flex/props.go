@@ -1,6 +1,6 @@
 package flex
 
-import "agentdesk/pkg/layout"
+import "github.com/parthlaw/tuiyoga"
 
 // BasisAuto is the default FlexBasis value: the main-axis base size is
 // derived from Props.Size or the child's measured size.
@@ -58,13 +58,13 @@ const (
 	Vertical
 )
 
-// Props controls how an Element participates in flex layout.
+// Props controls how an Element participates in flex tuiyoga.
 //
 // All zero values are safe defaults: no grow, no shrink, auto basis, no
 // fixed size, no min/max limits, inherited alignment.
 type Props struct {
 	// Size fixes one or both dimensions. Components <= 0 are "auto".
-	Size layout.Size
+	Size tuiyoga.Size
 	// FlexGrow is this child's share of free main-axis space. 0 = don't grow.
 	FlexGrow int
 	// FlexShrink weights how much this child shrinks (scaled by its base
@@ -74,8 +74,8 @@ type Props struct {
 	FlexBasis int
 	// MinSize and MaxSize clamp the child's final allocated size.
 	// MaxSize components <= 0 mean "no limit".
-	MinSize layout.Size
-	MaxSize layout.Size
+	MinSize tuiyoga.Size
+	MaxSize tuiyoga.Size
 	// AlignSelf overrides the container's Align for this child.
 	AlignSelf Align
 }

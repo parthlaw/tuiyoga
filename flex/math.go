@@ -1,11 +1,11 @@
 package flex
 
-import "agentdesk/pkg/layout"
+import "github.com/parthlaw/tuiyoga"
 
 // clamp constrains v to [min, max]. max <= 0 means "no limit".
 func clamp(v, min, max int) int {
 	if max <= 0 {
-		max = layout.Unbounded
+		max = tuiyoga.Unbounded
 	}
 	if v < min {
 		return min

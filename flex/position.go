@@ -1,15 +1,15 @@
 package flex
 
-import "agentdesk/pkg/layout"
+import "github.com/parthlaw/tuiyoga"
 
 // arrange positions children within the container: justify distributes
 // free space along the main axis, align places each child along the cross
 // axis. Returns child rects relative to the container origin. This is the
 // one place the pipeline thinks in main/cross terms; everything upstream
 // works in plain width/height.
-func (f *Flex) arrange(container layout.Size, widths, heights []int) []layout.Rect {
+func (f *Flex) arrange(container tuiyoga.Size, widths, heights []int) []tuiyoga.Rect {
 	n := len(f.Children)
-	rects := make([]layout.Rect, n)
+	rects := make([]tuiyoga.Rect, n)
 	gap := f.gap()
 
 	main, cross := widths, heights
@@ -34,11 +34,11 @@ func (f *Flex) arrange(container layout.Size, widths, heights []int) []layout.Re
 }
 
 // makeRect builds a child rect from main/cross coordinates.
-func makeRect(dir Direction, main, cross, mainSize, crossSize int) layout.Rect {
+func makeRect(dir Direction, main, cross, mainSize, crossSize int) tuiyoga.Rect {
 	if dir == Horizontal {
-		return layout.Rect{X: main, Y: cross, Size: layout.Size{Width: mainSize, Height: crossSize}}
+		return tuiyoga.Rect{X: main, Y: cross, Size: tuiyoga.Size{Width: mainSize, Height: crossSize}}
 	}
-	return layout.Rect{X: cross, Y: main, Size: layout.Size{Width: crossSize, Height: mainSize}}
+	return tuiyoga.Rect{X: cross, Y: main, Size: tuiyoga.Size{Width: crossSize, Height: mainSize}}
 }
 
 // justify returns the leading offset and inter-item spacing for the given

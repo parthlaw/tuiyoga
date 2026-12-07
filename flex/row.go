@@ -1,6 +1,6 @@
 package flex
 
-import "agentdesk/pkg/layout"
+import "github.com/parthlaw/tuiyoga"
 
 // Row arranges elements horizontally. Widths are resolved and distributed
 // first; heights are then re-measured under the final widths (H = f(W)).
@@ -15,7 +15,7 @@ func Row(gap int, elements ...*Element) *Element {
 //  3. distribute  grow/shrink widths to consume free space or the deficit
 //  4. remeasure   each child's height under its final width (H = f(W))
 //  5. arrange     justify along x, align along y
-func (f *Flex) rowGeometry(c layout.Constraints) geometry {
+func (f *Flex) rowGeometry(c tuiyoga.Constraints) geometry {
 	widths := f.measureWidths(c) // 1
 	total := sum(widths...) + f.gapTotal()
 	containerW := clamp(total, c.MinSize.Width, c.MaxSize.Width)        // 2
@@ -24,8 +24,8 @@ func (f *Flex) rowGeometry(c layout.Constraints) geometry {
 	contentH := maxOf(heights)
 	containerH := clamp(contentH, c.MinSize.Height, c.MaxSize.Height)
 	return geometry{ // 5
-		container: layout.Size{Width: containerW, Height: containerH},
-		content:   layout.Size{Width: sum(widths...) + f.gapTotal(), Height: contentH},
-		rects:     f.arrange(layout.Size{Width: containerW, Height: containerH}, widths, heights),
+		container: tuiyoga.Size{Width: containerW, Height: containerH},
+		content:   tuiyoga.Size{Width: sum(widths...) + f.gapTotal(), Height: contentH},
+		rects:     f.arrange(tuiyoga.Size{Width: containerW, Height: containerH}, widths, heights),
 	}
 }

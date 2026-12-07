@@ -1,17 +1,17 @@
-package layout_test
+package tuiyoga_test
 
 import (
 	"fmt"
 	"strings"
 
-	"agentdesk/pkg/layout"
+	"github.com/parthlaw/tuiyoga"
 )
 
 // Static text: already-rendered strings, ANSI-styled or multiline.
 func ExampleText() {
-	n := layout.Text("agentdesk v0.1")
-	fmt.Println(n.Measure(layout.Loose(layout.Size{Width: 80, Height: 24})))
-	// Output: {14 1}
+	n := tuiyoga.Text("tuiyoga demo")
+	fmt.Println(n.Measure(tuiyoga.Loose(tuiyoga.Size{Width: 80, Height: 24})))
+	// Output: {12 1}
 }
 
 // A live component with a static preferred size and no resize callback —
@@ -20,13 +20,13 @@ func ExampleText() {
 func ExampleComponent_static() {
 	frames := []string{"⠋", "⠙", "⠹"}
 	i := 0
-	spinner := &layout.Component{
+	spinner := &tuiyoga.Component{
 		View: func() string {
 			f := frames[i%len(frames)]
 			i++
 			return f + " loading"
 		},
-		PreferredSize: layout.Size{Width: 9, Height: 1},
+		PreferredSize: tuiyoga.Size{Width: 9, Height: 1},
 	}
 	fmt.Println(spinner.Render())
 	fmt.Println(spinner.Render())
@@ -42,17 +42,17 @@ func ExampleComponent_setSize() {
 		width, height int
 	}
 	c := &chart{}
-	node := &layout.Component{
+	node := &tuiyoga.Component{
 		View: func() string {
 			line := strings.Repeat("█", c.width)
 			return strings.Repeat(line+"\n", c.height-1) + line
 		},
-		PreferredSize: layout.Size{Width: 10, Height: 4},
+		PreferredSize: tuiyoga.Size{Width: 10, Height: 4},
 		SetSize: func(w, h int) {
 			c.width, c.height = w, h
 		},
 	}
-	node.Layout(0, 0, layout.Tight(layout.Size{Width: 6, Height: 2}))
+	node.Layout(0, 0, tuiyoga.Tight(tuiyoga.Size{Width: 6, Height: 2}))
 	fmt.Println(node.Render())
 	// Output:
 	// ██████
@@ -64,15 +64,15 @@ func ExampleComponent_setSize() {
 // allocates correctly without trial renders.
 func ExampleComponent_measureFunc() {
 	doc := strings.Repeat("word ", 20) // 100 cells
-	node := &layout.Component{
+	node := &tuiyoga.Component{
 		View: func() string { return doc },
-		MeasureFunc: func(c layout.Constraints) layout.Size {
+		MeasureFunc: func(c tuiyoga.Constraints) tuiyoga.Size {
 			w := min(c.MaxSize.Width, 100)
-			return layout.Size{Width: w, Height: (100 + w - 1) / w}
+			return tuiyoga.Size{Width: w, Height: (100 + w - 1) / w}
 		},
 	}
-	fmt.Println(node.Measure(layout.Loose(layout.Size{Width: 50, Height: layout.Unbounded})))
-	fmt.Println(node.Measure(layout.Loose(layout.Size{Width: 20, Height: layout.Unbounded})))
+	fmt.Println(node.Measure(tuiyoga.Loose(tuiyoga.Size{Width: 50, Height: tuiyoga.Unbounded})))
+	fmt.Println(node.Measure(tuiyoga.Loose(tuiyoga.Size{Width: 20, Height: tuiyoga.Unbounded})))
 	// Output:
 	// {50 2}
 	// {20 5}

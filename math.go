@@ -1,4 +1,4 @@
-package layout
+package tuiyoga
 
 // clamp constrains v to [min, max]. max <= 0 means "no limit".
 func clamp(v, min, max int) int {

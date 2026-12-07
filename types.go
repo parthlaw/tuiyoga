@@ -1,4 +1,4 @@
-package layout
+package tuiyoga
 
 type Size struct {
 	Width  int

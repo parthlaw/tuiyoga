@@ -1,17 +1,17 @@
 package flex
 
-import "agentdesk/pkg/layout"
+import "github.com/parthlaw/tuiyoga"
 
-// Element wraps a layout.Node with the item props a flex container uses
+// Element wraps a tuiyoga.Node with the item props a flex container uses
 // to place it. The props describe the parent-child slot — how the parent
 // flex should size and position this child — and are consumed only by the
 // parent's pipeline; the wrapped Node never reads them.
 type Element struct {
-	Node        layout.Node
+	Node        tuiyoga.Node
 	LayoutProps Props
 }
 
-func NewElement(node layout.Node) *Element {
+func NewElement(node tuiyoga.Node) *Element {
 	return &Element{
 		Node: node,
 	}
@@ -37,19 +37,19 @@ func (e *Element) Basis(n int) *Element {
 
 // Fixed pins both dimensions, overriding measurement.
 func (e *Element) Fixed(w, h int) *Element {
-	e.LayoutProps.Size = layout.Size{Width: w, Height: h}
+	e.LayoutProps.Size = tuiyoga.Size{Width: w, Height: h}
 	return e
 }
 
 // Min clamps the child's final size from below.
 func (e *Element) Min(w, h int) *Element {
-	e.LayoutProps.MinSize = layout.Size{Width: w, Height: h}
+	e.LayoutProps.MinSize = tuiyoga.Size{Width: w, Height: h}
 	return e
 }
 
 // Max clamps the child's final size from above.
 func (e *Element) Max(w, h int) *Element {
-	e.LayoutProps.MaxSize = layout.Size{Width: w, Height: h}
+	e.LayoutProps.MaxSize = tuiyoga.Size{Width: w, Height: h}
 	return e
 }
 

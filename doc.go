@@ -1,4 +1,4 @@
-// Package layout provides the core contracts and primitives for
+// Package tuiyoga provides the core contracts and primitives for
 // constraint-based TUI layout: the Node interface, geometry types
 // (Size, Rect), Constraints, and a viewport-explicit compositor.
 //
@@ -49,4 +49,4 @@
 //
 // For behavior beyond the adapters — decorator nodes, custom containers —
 // implement Node directly; it is the package's extension point.
-package layout
+package tuiyoga

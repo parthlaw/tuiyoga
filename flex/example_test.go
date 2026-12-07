@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"agentdesk/pkg/layout"
-	"agentdesk/pkg/layout/flex"
+	"github.com/parthlaw/tuiyoga"
+	"github.com/parthlaw/tuiyoga/flex"
 )
 
 // A viewport-shaped component (the same pattern Bubbles components use:
@@ -23,7 +23,7 @@ func ExampleComponent_viewport() {
 	}
 	vp := &viewport{content: []string{"line one", "line two", "line three", "line four"}}
 
-	vpNode := &layout.Component{
+	vpNode := &tuiyoga.Component{
 		View: func() string {
 			var b strings.Builder
 			for i := 0; i < vp.height && i < len(vp.content); i++ {
@@ -42,10 +42,10 @@ func ExampleComponent_viewport() {
 	}
 
 	root := flex.NewFlex(flex.Horizontal, 1,
-		flex.NewElement(layout.Text("menu")).Fixed(6, 0), // fixed sidebar
-		flex.NewElement(vpNode).Grow(1).Fixed(0, 2),      // fills remaining width
+		flex.NewElement(tuiyoga.Text("menu")).Fixed(6, 0), // fixed sidebar
+		flex.NewElement(vpNode).Grow(1).Fixed(0, 2),       // fills remaining width
 	)
-	root.Layout(0, 0, layout.Tight(layout.Size{Width: 20, Height: 2}))
+	root.Layout(0, 0, tuiyoga.Tight(tuiyoga.Size{Width: 20, Height: 2}))
 	// The compositor pads every row to the row's full width; trim for
 	// display.
 	for _, line := range strings.Split(root.Render(), "\n") {
@@ -66,7 +66,7 @@ func ExampleComponent_resize() {
 		width, height int
 	}
 	p := &panel{}
-	node := &layout.Component{
+	node := &tuiyoga.Component{
 		View: func() string {
 			var b strings.Builder
 			for i := 0; i < p.height; i++ {
@@ -81,15 +81,15 @@ func ExampleComponent_resize() {
 	}
 
 	root := flex.NewFlex(flex.Horizontal, 0,
-		flex.NewElement(layout.Text("|")).Fixed(1, 0),
+		flex.NewElement(tuiyoga.Text("|")).Fixed(1, 0),
 		flex.NewElement(node).Grow(1).Fixed(0, 1),
 	)
 
-	root.Layout(0, 0, layout.Tight(layout.Size{Width: 11, Height: 1}))
+	root.Layout(0, 0, tuiyoga.Tight(tuiyoga.Size{Width: 11, Height: 1}))
 	fmt.Println(root.Render())
 
 	// The terminal shrinks; the app re-lays out the retained tree.
-	root.Layout(0, 0, layout.Tight(layout.Size{Width: 6, Height: 1}))
+	root.Layout(0, 0, tuiyoga.Tight(tuiyoga.Size{Width: 6, Height: 1}))
 	fmt.Println(root.Render())
 	// Output:
 	// |==========

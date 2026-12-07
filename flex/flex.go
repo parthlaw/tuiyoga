@@ -1,5 +1,5 @@
 // Package flex implements a flexbox-inspired layout container on top of
-// the layout core: a Flex arranges child Elements along a main axis
+// the tuiyoga core: a Flex arranges child Elements along a main axis
 // (rows or columns), distributing free space via grow/shrink factors.
 //
 // # The layout algorithm
@@ -7,7 +7,7 @@
 // Widths are resolved first: each child's base width comes from its
 // FlexBasis, fixed size, or natural measurement; free main-axis space is
 // distributed via FlexGrow/FlexShrink; heights are then (re-)measured
-// under the final widths (H = f(W) — see the layout package's
+// under the final widths (H = f(W) — see the tuiyoga package's
 // measurement contract) and children are positioned with Justify/Align.
 //
 // # Allocation
@@ -20,7 +20,7 @@
 //
 // When minimum sizes make the constraints infeasible, allocated geometry
 // can exceed a flex's bound. Allocations stay authoritative, but the
-// compositor clips output to the flex's viewport — see the layout
+// compositor clips output to the flex's viewport — see the tuiyoga
 // package's composition contract. The content extent is reported via
 // Flex.ContentSize; ContentSize()-bound is the overflow, the number
 // needed for scrollbars and truncation indicators. Flex.Overflow selects
@@ -30,12 +30,12 @@
 //
 // # Extension points
 //
-// Any layout.Node can be a child: leaf components (text, tables),
+// Any tuiyoga.Node can be a child: leaf components (text, tables),
 // decorator nodes (padding, border), or other containers — including
 // Flex itself, which is how nesting works.
 package flex
 
-import "agentdesk/pkg/layout"
+import "github.com/parthlaw/tuiyoga"
 
 // Flex is a flexbox-inspired container. Resolving a flex produces a
 // geometry (see geometry.go): widths are resolved first, then heights are
@@ -58,7 +58,7 @@ type Flex struct {
 	last *geometry // result of the most recent Layout
 }
 
-var _ layout.Node = (*Flex)(nil)
+var _ tuiyoga.Node = (*Flex)(nil)
 
 func NewFlex(direction Direction, gap int, children ...*Element) *Flex {
 	return &Flex{
@@ -72,18 +72,18 @@ func NewFlex(direction Direction, gap int, children ...*Element) *Flex {
 // It is a pure query — a dry-run of the layout pipeline with no side
 // effects — so dependent heights are reported correctly, e.g. wrapped text
 // under a narrow width.
-func (f *Flex) Measure(c layout.Constraints) layout.Size {
+func (f *Flex) Measure(c tuiyoga.Constraints) tuiyoga.Size {
 	return f.computeGeometry(c).container
 }
 
 // Layout positions all children and returns the rect the flex occupies.
 // Children receive tight constraints matching their allocated size, so the
 // allocation computed here is authoritative.
-func (f *Flex) Layout(x, y int, c layout.Constraints) layout.Rect {
+func (f *Flex) Layout(x, y int, c tuiyoga.Constraints) tuiyoga.Rect {
 	g := f.computeGeometry(c)
 	f.last = &g
 	f.apply(x, y, g)
-	return layout.Rect{X: x, Y: y, Size: g.container}
+	return tuiyoga.Rect{X: x, Y: y, Size: g.container}
 }
 
 // ContentSize reports the extent of the flex's content as computed by the
@@ -91,9 +91,9 @@ func (f *Flex) Layout(x, y int, c layout.Constraints) layout.Rect {
 // the layout was infeasible (e.g. a child's MinSize forced content past
 // the container). ContentSize()-bound is the overflow — the number needed
 // for scrollbars and truncation indicators. Zero before the first Layout.
-func (f *Flex) ContentSize() layout.Size {
+func (f *Flex) ContentSize() tuiyoga.Size {
 	if f.last == nil {
-		return layout.Size{}
+		return tuiyoga.Size{}
 	}
 	return f.last.content
 }
@@ -114,7 +114,7 @@ func (f *Flex) Render() string {
 	if f.Overflow == OverflowVisible {
 		viewport = f.last.content
 	}
-	return layout.Composite(viewport, f.last.rects, views)
+	return tuiyoga.Composite(viewport, f.last.rects, views)
 }
 
 // apply lays each child out at its arranged position with tight
@@ -122,7 +122,7 @@ func (f *Flex) Render() string {
 func (f *Flex) apply(x, y int, g geometry) {
 	for i, e := range f.Children {
 		r := g.rects[i]
-		e.Node.Layout(x+r.X, y+r.Y, layout.Tight(r.Size))
+		e.Node.Layout(x+r.X, y+r.Y, tuiyoga.Tight(r.Size))
 	}
 }
 

@@ -1,6 +1,6 @@
 package flex
 
-import "agentdesk/pkg/layout"
+import "github.com/parthlaw/tuiyoga"
 
 // Column arranges elements vertically. Widths are resolved first
 // (align-aware); heights are then measured under the allocated widths and
@@ -17,7 +17,7 @@ func Column(gap int, elements ...*Element) *Element {
 //  4. remeasure   each child's height under its allocated width (H = f(W))
 //  5. distribute  grow/shrink heights to consume free space or the
 //     deficit, then arrange: justify along y, align along x
-func (f *Flex) columnGeometry(c layout.Constraints) geometry {
+func (f *Flex) columnGeometry(c tuiyoga.Constraints) geometry {
 	widths := f.measureWidths(c) // 1
 	contentW := maxOf(widths)
 	containerW := clamp(contentW, c.MinSize.Width, c.MaxSize.Width) // 2
@@ -29,9 +29,9 @@ func (f *Flex) columnGeometry(c layout.Constraints) geometry {
 	containerH := clamp(total, c.MinSize.Height, c.MaxSize.Height)
 	heights = distribute(f.Children, heights, containerH-total, dimHeight) // 5
 	return geometry{
-		container: layout.Size{Width: containerW, Height: containerH},
-		content:   layout.Size{Width: contentW, Height: sum(heights...) + f.gapTotal()},
-		rects:     f.arrange(layout.Size{Width: containerW, Height: containerH}, widths, heights),
+		container: tuiyoga.Size{Width: containerW, Height: containerH},
+		content:   tuiyoga.Size{Width: contentW, Height: sum(heights...) + f.gapTotal()},
+		rects:     f.arrange(tuiyoga.Size{Width: containerW, Height: containerH}, widths, heights),
 	}
 }
 
